@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantora - Predict the Next Move</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0B0B0F;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(11, 11, 15, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFC83D;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFC83D;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #FFC83D, #FFA500);
+            color: #0B0B0F;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, #0B0B0F 0%, #1a1a2e 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FFC83D, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #cccccc;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FFC83D, #FFA500);
+            color: #0B0B0F;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 200, 61, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #FFC83D;
+            padding: 1rem 2rem;
+            border: 2px solid #FFC83D;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #FFC83D;
+            color: #0B0B0F;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #FFC83D;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 200, 61, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #FFC83D;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #FFC83D;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #cccccc;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 4rem 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 200, 61, 0.2);
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: #FFC83D;
+        }
+
+        .pricing-card.featured {
+            border-color: #FFC83D;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FFC83D;
+            color: #0B0B0F;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFC83D;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-duration {
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            color: #cccccc;
+        }
+
+        .plan-features li i {
+            color: #FFC83D;
+            margin-right: 0.5rem;
+        }
+
+        .plan-button {
+            width: 100%;
+            background: linear-gradient(135deg, #FFC83D, #FFA500);
+            color: #0B0B0F;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .plan-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 200, 61, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #FFC83D;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #cccccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FFC83D;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+            color: #cccccc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            color: #cccccc;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #FFC83D;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 200, 61, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover,
+        .payment-method.selected {
+            border-color: #FFC83D;
+            background: rgba(255, 200, 61, 0.1);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            color: #FFC83D;
+            margin-bottom: 0.5rem;
+        }
+
+        .qr-code {
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .qr-code img {
+            max-width: 200px;
+            border-radius: 8px;
+        }
+
+        .wallet-address {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            word-break: break-all;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Quantora</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#affiliate">Affiliate</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="https://t.me/QuantoraAccess_bot" class="cta-button">Get Started</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Predict the Next Move</h1>
+            <p>AI-powered crypto predictions with Quantora Score. Analyze any token contract and get instant insights on future growth potential.</p>
+            <div class="hero-buttons">
+                <a href="https://t.me/QuantoraAI_bot" class="btn-primary">Try Quantora AI</a>
+                <a href="https://t.me/QuantoraAccess_bot" class="btn-secondary">Get Access</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Quantora?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Advanced algorithms analyze multiple factors including growth patterns, volume signals, momentum, and market trends.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Quantora Score</h3>
+                    <p>Get a clear 0-100 score with Bullish/Neutral/Bearish interpretation and confidence levels for every analysis.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Results</h3>
+                    <p>Analyze any token contract address in seconds. Support for Solana, Ethereum, BSC, and more blockchain networks.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data is protected with enterprise-grade security. No personal information stored, only Telegram ID.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Crypto Payments</h3>
+                    <p>Pay with SOL, ETH, USDC, USDT. Direct wallet-to-wallet transactions with instant confirmation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Affiliate Program</h3>
+                    <p>Earn up to 35% commission by referring users. Track your earnings and request payouts anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Choose Your Plan</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Weekly</div>
+                    <div class="plan-price">$75</div>
+                    <div class="plan-duration">7 days access</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited token analysis</li>
+                        <li><i class="fas fa-check"></i> Quantora Score (0-100)</li>
+                        <li><i class="fas fa-check"></i> AI recommendations</li>
+                        <li><i class="fas fa-check"></i> All supported chains</li>
+                    </ul>
+                    <button class="plan-button" onclick="openPaymentModal('weekly')">Choose Weekly</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="plan-name">Monthly</div>
+                    <div class="plan-price">$200</div>
+                    <div class="plan-duration">30 days access</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited token analysis</li>
+                        <li><i class="fas fa-check"></i> Quantora Score (0-100)</li>
+                        <li><i class="fas fa-check"></i> AI recommendations</li>
+                        <li><i class="fas fa-check"></i> All supported chains</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                    </ul>
+                    <button class="plan-button" onclick="openPaymentModal('monthly')">Choose Monthly</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="plan-name">Yearly</div>
+                    <div class="plan-price">$1000</div>
+                    <div class="plan-duration">365 days access</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited token analysis</li>
+                        <li><i class="fas fa-check"></i> Quantora Score (0-100)</li>
+                        <li><i class="fas fa-check"></i> AI recommendations</li>
+                        <li><i class="fas fa-check"></i> All supported chains</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Affiliate program access</li>
+                    </ul>
+                    <button class="plan-button" onclick="openPaymentModal('yearly')">Choose Yearly</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="plan-name">Lifetime</div>
+                    <div class="plan-price">$2500</div>
+                    <div class="plan-duration">Forever access</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited token analysis</li>
+                        <li><i class="fas fa-check"></i> Quantora Score (0-100)</li>
+                        <li><i class="fas fa-check"></i> AI recommendations</li>
+                        <li><i class="fas fa-check"></i> All supported chains</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Affiliate program access</li>
+                        <li><i class="fas fa-check"></i> Future features included</li>
+                    </ul>
+                    <button class="plan-button" onclick="openPaymentModal('lifetime')">Choose Lifetime</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Product</h3>
+                    <a href="https://t.me/QuantoraAI_bot">Quantora AI Bot</a>
+                    <a href="https://t.me/QuantoraAccess_bot">Get Access</a>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <a href="#faq">FAQ</a>
+                    <a href="https://t.me/QuantoraSupport">Contact Support</a>
+                    <a href="#affiliate">Affiliate Program</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#disclaimer">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Quantora. All rights reserved. | Not financial advice. Always DYOR.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2 id="modalTitle">Choose Payment Method</h2>
+            <div id="modalContent">
+                <div class="payment-methods">
+                    <div class="payment-method" onclick="selectPaymentMethod('solana')">
+                        <i class="fas fa-coins"></i>
+                        <div>Solana</div>
+                        <small>SOL, USDC, USDT</small>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('ethereum')">
+                        <i class="fab fa-ethereum"></i>
+                        <div>Ethereum</div>
+                        <small>ETH, USDC, USDT</small>
+                    </div>
+                </div>
+                <div id="paymentDetails" style="display: none;">
+                    <div class="qr-code">
+                        <img id="qrCodeImage" src="" alt="QR Code">
+                    </div>
+                    <div class="wallet-address">
+                        <strong>Wallet Address:</strong><br>
+                        <span id="walletAddress"></span>
+                    </div>
+                    <div class="wallet-address">
+                        <strong>Amount:</strong> $<span id="paymentAmount"></span><br>
+                        <strong>Memo/Reference:</strong><br>
+                        <span id="paymentMemo"></span>
+                    </div>
+                    <p style="margin-top: 1rem; color: #FFC83D;">
+                        <i class="fas fa-info-circle"></i>
+                        Send the exact amount to the address above with the memo/reference. Payment expires in 30 minutes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedPlan = '';
+        let selectedChain = '';
+
+        function openPaymentModal(plan) {
+            selectedPlan = plan;
+            document.getElementById('modalTitle').textContent = `Pay for ${plan.charAt(0).toUpperCase() + plan.slice(1)} Plan`;
+            document.getElementById('paymentModal').style.display = 'block';
+            document.getElementById('paymentDetails').style.display = 'none';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+            selectedChain = '';
+        }
+
+        function selectPaymentMethod(chain) {
+            selectedChain = chain;
+            
+            // Remove previous selections
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selection to clicked element
+            event.target.closest('.payment-method').classList.add('selected');
+            
+            // Show payment details
+            showPaymentDetails(chain);
+        }
+
+        function showPaymentDetails(chain) {
+            const planPrices = {
+                weekly: 75,
+                monthly: 200,
+                yearly: 1000,
+                lifetime: 2500
+            };
+
+            const amount = planPrices[selectedPlan];
+            const memo = `QUANTORA_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+            
+            // In a real implementation, you would:
+            // 1. Call your API to create a payment request
+            // 2. Get the actual wallet address and QR code
+            // 3. Display the real payment information
+            
+            // For demo purposes, we'll show placeholder data
+            const walletAddress = chain === 'solana' 
+                ? 'YOUR_SOLANA_WALLET_ADDRESS_HERE'
+                : 'YOUR_ETHEREUM_WALLET_ADDRESS_HERE';
+            
+            document.getElementById('paymentAmount').textContent = amount;
+            document.getElementById('walletAddress').textContent = walletAddress;
+            document.getElementById('paymentMemo').textContent = memo;
+            
+            // Generate QR code (you would use a real QR code library)
+            document.getElementById('qrCodeImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(walletAddress)}`;
+            
+            document.getElementById('paymentDetails').style.display = 'block';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('paymentModal');
+            if (event.target === modal) {
+                closePaymentModal();
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

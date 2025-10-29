@@ -1,0 +1,43 @@
+{
+  "name": "quantora-system",
+  "version": "1.0.0",
+  "description": "Complete automated crypto prediction system with Telegram bots",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "dotenv": "^16.3.1",
+    "node-telegram-bot-api": "^0.64.0",
+    "@solana/web3.js": "^1.87.6",
+    "ethers": "^6.8.1",
+    "axios": "^1.6.2",
+    "qrcode": "^1.5.3",
+    "uuid": "^9.0.1",
+    "moment": "^2.29.4",
+    "joi": "^17.11.0",
+    "rate-limiter-flexible": "^3.0.8",
+    "@vercel/kv": "^1.0.0",
+    "supabase": "^1.123.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "@types/qrcode": "^1.5.5",
+    "@types/uuid": "^9.0.7",
+    "typescript": "^5.3.2",
+    "tsx": "^4.6.0",
+    "vercel": "^32.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+
